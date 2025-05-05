@@ -9,7 +9,7 @@ Modifies a specified channel when the player does a certain action inside the tr
 Clear certain channels with a certain prefix when constructed and can also set the value of a single channel.
 
 ### Channel Math Controller
-Can be used to run short scripts on channels. More information can be found at the https://[cloudsbelow.neocities.org/celestestuff/mathcompiler](compiler )
+Can be used to run short scripts on channels. More information can be found at the [compiler](https://cloudsbelow.neocities.org/celestestuff/mathcompiler)
 
 ### Channelmover / Template Channelmover
 Move between two node positions based on the least significant bit of the channel (original position of channel is even, node position if odd). Immediately changes direction when channel changes. Non-template channelmovers are obsolete.
