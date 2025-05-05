@@ -2,7 +2,7 @@ Templates allow you to include sections of a room as an entity in your maps! Usi
 
 All templates have a 'template' parameter as mentioned above. They also have a depthoffset parameter - all entities (and tiles and decals) will have their depts adjusted by this amount.
 
-###Template Zipmover
+### Template Zipmover
 A zipmover that supports multiple stops and crooked paths. Nodes specify the zipmover path. Place two nodes on top of eachother to indicate a 'knot' that the zipmover should stop at (these are like red nodes in osu if you have experience mapping sliders).  
  - return type: How the zipmover should return
    - none: The zipmover will move down its path once then remain there
@@ -14,24 +14,24 @@ A zipmover that supports multiple stops and crooked paths. Nodes specify the zip
    - ride/dash automatic: require the player to activate at the first node but move through all remaining nodes automatically (a la starlight station)
  - last node is knot: whether to make the last node always be a knot (only uncheck this if you are making a looping zipmover and want a crooked path on the last segment.
 
-###Template Swapblock
+### Template Swapblock
 A swapblock that supports multiple nodes (no automatic return cuz I personally don't like that feature)
 
-###Template Staticmover
+### Template Staticmover
 Attach a template to a moving solid
  - Liftspeed smear: Due to the way blocks move in celeste, the amount blocks move in any given frame is inconsistent when not moving at a multiple of 60 speed. This specifies how long liftspeed should be 'smeared' over to provide more consistency.
  - Smear average: The default behavior is to take the maximum liftspeed over the smeared frames - this will use average instead.
  - Channel: The cassette layer to use as visuals when the staticmover is disabled (from block disappearing). See more information in cassette section
 
-###Template Channelmover
+### Template Channelmover
 See Channelmover section
 
-###Template Cassette Block
+### Template Cassette Block
 Turn template into cassette
  - channel: which channel to make the entities solid on. Also controls which material group this entity is a part of. See manager section.
  - freeze: whether to stop entities from updating when not solid
 
-###Templalte Cassette Block Manager
+### Templalte Cassette Block Manager
 Manages visuals for template cassette blocks and can also be used to set up a rhythm. This is a very non-trivial entity. Sorry. It is recommended to look at auspicioushelper test map for clarification if confused. We use timeevents to refer to a list of things to do at a certain time. They are specified as a k/v pair like "sound:[SOUNDEVENT],channels:{x:1,y:0}" (do not use quotes). The sound can either be big/small to use the default cassette clicks or an fmod event path. Channels specify a list of channels to set and the values to set them to.
  - timings: List of time/timeevent pairs. May appear like "0:{sound:big,ch:{x:1,y:0}},1:{sound:small},2:{sound:big,ch:{x:0,y:1}},..."
  - materials: Specifies how to render things when they are not solid. Can be left blank to make entities completely invisible. Takes the form of [CHANNEL]:{param1:...,param2:...} where [CHANNEL] is the channel used by the templates (including verbatim modifiers! x will not render in a group with x[+0]) and the usable params are
