@@ -23,11 +23,11 @@ A core switch that changes a channel when a player hits it
  - cooldown: How long until the switch can be used again
 
 ### Channel Sprite
-An entity for displaying animations based on a channel. Animation states are read from Sprites.xml and work just like xmls for other entities. The animation played will be the one specified in "case[XYZ]" where [XYZ] is the current value of the channel. An example can be found in auspicioushelper/Graphics/Sprites.xml [here](/Graphics/Sprites.xml)
+An entity for displaying animations based on a channel. Animation states are read from Sprites.xml and work just like xmls for other entities. The animation played will be the one specified in "case[XYZ]" where [XYZ] is the current value of the channel. An example can be found in auspicioushelper/Graphics/Sprites.xml [here](/cloudsbelow/auspicioushelper/blob/main/Graphics/Sprites.xmll)
  - Attached: Whether to try to attach this entity to moving blocks. Looks for blocks at node position (wait no just use offset x/y).
  - Edge type: Whether to loop through cases or clamp when value is greater than the number of provided animation states
  - offset X/Y: How much to offset the sprite from the entity position
- - xml spritename: The name of the sprite to use in Sprites.xml [SPRITENAME] in the above example.
+ - xml spritename: The name of the sprite to use in Sprites.xml.
  - cases: The number of animation states provided in Sprites.xml
 
 ### Channelmover / Template Channelmover
