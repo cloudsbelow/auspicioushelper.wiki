@@ -23,7 +23,7 @@ A core switch that changes a channel when a player hits it
  - cooldown: How long until the switch can be used again
 
 ### Channel Sprite
-An entity for displaying animations based on a channel. Animation states are read from Sprites.xml and work just like xmls for other entities. The animation played will be the one specified in "case[XYZ]" where [XYZ] is the current value of the channel. An example can be found in auspicioushelper/Graphics/Sprites.xml [here](/cloudsbelow/auspicioushelper/blob/main/Graphics/Sprites.xmll)
+An entity for displaying animations based on a channel. Animation states are read from Sprites.xml and work just like xmls for other entities. The animation played will be the one specified in "case[XYZ]" where [XYZ] is the current value of the channel. An example can be found in auspicioushelper/Graphics/Sprites.xml [here](/cloudsbelow/auspicioushelper/blob/main/Graphics/Sprites.xml)
  - Attached: Whether to try to attach this entity to moving blocks. Looks for blocks at exact entity position.
  - Edge type: Whether to loop through cases or clamp when value is greater than the number of provided animation states
  - offset X/Y: How much to offset the sprite from the entity position
@@ -44,4 +44,5 @@ Booster that can be missing/normal/reverse based on a channel. Self-activating w
 ### Channel Jelly
 Jellyfish that can be made inactive/into a platform/into an ice core block based on a channel value
 
-
+### Channel Theo
+Wymiki made me do this. I am not to be blamed for the horrors of this entity.
