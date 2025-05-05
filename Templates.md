@@ -45,3 +45,6 @@ Manages visuals for template cassette blocks and can also be used to set up a rh
  - beats per minute: beats per minute
  - correct: If active, will run through timing events when reactivated to correctly set channel state
  - trysync/offset: to be implemented later, whether to try to sync to music
+
+### Entity ID Marker
+To mark an entity for later use in channel math controller reflection functions. Uses the loenn entity ID as the parameter 'path'. This does not work for all entities but does work for many. With templates, it becomes possible to have many entities from the same id. When using this entity to mark items in templates, use the entire path of the template's entityid's. Say you are placing a template cassette block containing a template zipmover containing a jelly. You should use the path [ID of template cassette block]/[ID of template swapblock]/[Id of jelly]
