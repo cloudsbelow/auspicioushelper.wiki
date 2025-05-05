@@ -9,7 +9,26 @@ Modifies a specified channel when the player does a certain action inside the tr
 Clear certain channels with a certain prefix when constructed and can also set the value of a single channel.
 
 ### Channel Math Controller
-Can be used to run short scripts on channels. More information can be found at the [compiler](https://cloudsbelow.neocities.org/celestestuff/mathcompiler)
+Can be used to run short arithmetic scripts on channels and read flags, entity statuses and more. Information on scripts can be found at the [compiler](https://cloudsbelow.neocities.org/celestestuff/mathcompiler). Typical behavior is to run the script in the entity's update step if one of the used channels have been changed, though a polling rate can be set instead.
+ - Compiled operations: the compiled script from the above site
+ - Run immediately: runs the script as soon as a channel it uses is changed. This can cause infinite loops very easily so be careful!
+ - Custom Polling Rate: If specified, how many frames between each execution of the script
+ - Debug: Whether to print debugging information to the console (print statements will always print)
+
+### Channel Switch
+A core switch that changes a channel when a player hits it
+ - on/off only: Whether the switch should only be usable in the on/off positions respectively
+ - player/throwable/seeker toggle: Which entities can flip the switch
+ - on/off value: the values to change the channel to
+ - cooldown: How long until the switch can be used again
+
+### Channel Sprite
+An entity for displaying animations based on a channel. Animation states are read from Sprites.xml and work just like xmls for other entities. The animation played will be the one specified in "case[XYZ]" where [XYZ] is the current value of the channel. An example can be found in auspicioushelper/Graphics/Sprites.xml [here](/Graphics/Sprites.xml)
+ - Attached: Whether to try to attach this entity to moving blocks. Looks for blocks at node position (wait no just use offset x/y).
+ - Edge type: Whether to loop through cases or clamp when value is greater than the number of provided animation states
+ - offset X/Y: How much to offset the sprite from the entity position
+ - xml spritename: The name of the sprite to use in Sprites.xml [SPRITENAME] in the above example.
+ - cases: The number of animation states provided in Sprites.xml
 
 ### Channelmover / Template Channelmover
 Move between two node positions based on the least significant bit of the channel (original position of channel is even, node position if odd). Immediately changes direction when channel changes. Non-template channelmovers are obsolete.
@@ -21,3 +40,8 @@ Appear based on the provided channel. Channelblocks are obsolete. See Template C
 
 ### Channel Booster
 Booster that can be missing/normal/reverse based on a channel. Self-activating will change the channel every time you boost from it.
+
+### Channel Jelly
+Jellyfish that can be made inactive/into a platform/into an ice core block based on a channel value
+
+
