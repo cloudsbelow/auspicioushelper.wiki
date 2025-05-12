@@ -43,6 +43,7 @@ A generic template for pasting in something that doesn't need to move/disappear/
  - Active: Whether entities inside should update
  - Can break: turns the block into a dash block
  - Only redbubble or: like the temple blocks you need a redbubble for yaknow?
+ - Persistent: if the block has been broken, don't make it again when the room is reloaded
 
 ### Template Cassette Block
 Turn template into cassette
