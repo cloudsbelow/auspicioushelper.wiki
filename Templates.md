@@ -26,6 +26,12 @@ Attach a template to a moving solid
 ### Template Channelmover
 See Channelmover section
 
+### Template Holdable
+Holdable container esque template. The collider size exactly matches the size in loenn. If a node is used, will align with the node origin in the template filler. Many of the fields are self-explanatory. The less obvious ones are
+ - Always Collidable: Keep solids in the template collidable even while being held by Madeline. Do not put solids on top of where Madeline would be if using this.
+ - Holdable collider expand: Expand the holdable collider (the zone that can be used for pickups) outwards in all directions by this amount.
+ - Player/Holdable momentum weight: How to determine speed after grabbing. Holdable weight of 1 and player weight of 1 will add together both velocities for final speed. Weights can be above one (to the joy of a certain mapper ;shivers;)
+
 ### Template Cassette Block
 Turn template into cassette
  - channel: which channel to make the entities solid on. Also controls which material group this entity is a part of. See manager section.
