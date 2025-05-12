@@ -32,6 +32,18 @@ Holdable container esque template. The collider size exactly matches the size in
  - Holdable collider expand: Expand the holdable collider (the zone that can be used for pickups) outwards in all directions by this amount.
  - Player/Holdable momentum weight: How to determine speed after grabbing. Holdable weight of 1 and player weight of 1 will add together both velocities for final speed. Weights can be above one (to the joy of a certain mapper ;shivers;)
 
+### Template Fake Wall
+Fake wall; disappears when you enter it. (It's supposed to be persistent but like I accidentally deleted that line right before last release)
+ - Freeze: suppress all entity updates that are part of the wall
+
+### Template Block
+A generic template for pasting in something that doesn't need to move/disappear/be attached to stuff
+ - Visible: Whether the things in the template are visible
+ - Collidable: Whether they can be collided with
+ - Active: Whether entities inside should update
+ - Can break: turns the block into a dash block
+ - Only redbubble or: like the temple blocks you need a redbubble for yaknow?
+
 ### Template Cassette Block
 Turn template into cassette
  - channel: which channel to make the entities solid on. Also controls which material group this entity is a part of. See manager section.
