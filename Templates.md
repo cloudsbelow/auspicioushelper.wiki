@@ -15,16 +15,16 @@ A zipmover that supports multiple stops and crooked paths. Nodes specify the zip
  - last node is knot: whether to make the last node always be a knot (only uncheck this if you are making a looping zipmover and want a crooked path on the last segment.
 
 ### Template Swapblock
-A swapblock that supports multiple nodes (no automatic return cuz I personally don't like that feature)
+A swapblock that supports multiple nodes.
 
 ### Template Staticmover
 Attach a template to a moving solid
  - Liftspeed smear: Due to the way blocks move in celeste, the amount blocks move in any given frame is inconsistent when not moving at a multiple of 60 speed. This specifies how long liftspeed should be 'smeared' over to provide more consistency.
  - Smear average: The default behavior is to take the maximum liftspeed over the smeared frames - this will use average instead.
- - Channel: The cassette layer to use as visuals when the staticmover is disabled (from block disappearing). See more information in cassette section
+ - Channel: The cassette layer to use as visuals when the staticmover is disabled (from block disappearing). See more information in cassette section. If this is left blank, the template will be destroyed/reconstructed whenever the staticmover is disabled or enabled. Put any value into this field to disable this behavior.
 
 ### Template Channelmover
-See Channelmover section
+Moves between two nodes based on a channel. Can be given different easings.
 
 ### Template Holdable
 Holdable container esque template. The collider size exactly matches the size in loenn. If a node is used, will align with the node origin in the template filler. Many of the fields are self-explanatory. The less obvious ones are
@@ -42,7 +42,7 @@ A generic template for pasting in something that doesn't need to move/disappear/
  - Collidable: Whether they can be collided with
  - Active: Whether entities inside should update
  - Can break: turns the block into a dash block
- - Only redbubble or: like the temple blocks you need a redbubble for yaknow?
+ - Only redbubble...: like the temple blocks you need a redbubble for yaknow?
  - Persistent: if the block has been broken, don't make it again when the room is reloaded
 
 ### Template Cassette Block
