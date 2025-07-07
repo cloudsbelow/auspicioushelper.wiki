@@ -1,4 +1,4 @@
-Auspicious heavily recommends using ModInterop and not assembly references for interop. Any API in the 'Source/iop' folder will remain supported. Any other files and namespaces are liable (and likely!) to change. We encourage using Auspicious as just an optional dependency rather than a required one. (to be added in 2.1 on 7/4/2025)
+Auspicious heavily recommends using ModInterop and not assembly references for interop. Any API in the 'Source/iop' folder will remain supported. Any other files and namespaces are liable (and likely!) to change. We encourage using Auspicious as just an optional dependency rather than a required one. 
 
 ## Template interop
 Auspicioushelper offers an easy way to fix your entities entities when they're put in templates. The main way to do this is the interop function
