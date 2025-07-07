@@ -1,3 +1,6 @@
+[obsolete wiki] i rewrote this and it didn't save apparently... just look at the examples in test map sorry
+
+
 Load shader effects and place them at various depths! This overrides the typical rendering pipeline when in use.
  - **Path**: path to shader effect in effects folder. Do not include .cso extension in this path.
  - **params**: uniform parameters to pass to the shader as a list of k/v pairs. Can pass bools, colors, ints, floats and floatarrays as well as dynamic channel values. An example parameter set may appear as "color:#fff, strength:@strchannel*0.3, offset: 0.15, position:[1,1]"
