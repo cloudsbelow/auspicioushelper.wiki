@@ -3,6 +3,7 @@ Load shader effects and place them at various depths! You can pass entities into
 - **Passes**: A comma sepperated list of effect passes to apply, rooted in the Effects folder. The first pass can be 'null', which will cause the material templates to get drawn to the first texture with no effect applied. This is useful when the affect you want to apply relies on surrounding pixel information; more information is provided for effect writers below. 
 - **Textures**: A k/v list of texture slots and the resource to pass to them. There are two special values: *bg* and *gp*. *bg* will pass in the background (i.e. background stylegrounds) and *gp* will pass in the current gameplay buffer, which will contain entities with a higher depth than the layer. You can also pass in the result of a layer by prepending a dollar sign. Since layers are drawn in order, if using a layer with lower depth as an input, the previous frame's value is used. Example:
   > ```1:bg, 2:$maskTemplates``` 
+
   > will put the background in texture slot 0 and the result of the maskTemplates layer in slot 2. 
 - **params**: uniform parameters to pass to the shader as a list of k/v pairs. Can pass bools, colors, ints, floats and floatarrays as well as dynamic channel values. An example parameter set may appear as "color:#fff, strength:@strchannel*0.3, offset: 0.15, position:[1,1]"
   - Colors declared as hex values are passed as float4
