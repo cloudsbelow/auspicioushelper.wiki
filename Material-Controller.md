@@ -2,14 +2,14 @@ Load shader effects and place them at various depths! You can pass entities into
 - **Identifier**: an identifier for this shader. ***If the identifier is the same, auspicioushelper assumes all other fields are the same.*** Leave blank to automatically use a identifier unique to the passes, texture and params. Effects will be kept at full strength when transitioning if a materialcontroller with the same identifier is present both before and after. This identifier is also used when passing the output of this layer to other layers
 - **Passes**: A comma sepperated list of effect passes to apply, rooted in the Effects folder. The first pass can be 'null', which will cause the material templates to get drawn to the first texture with no effect applied. This is useful when the affect you want to apply relies on surrounding pixel information; more information is provided for effect writers below. 
 - **Textures**: A k/v list of texture slots and the resource to pass to them. There are two special values: *bg* and *gp*. *bg* will pass in the background (i.e. background stylegrounds) and *gp* will pass in the current gameplay buffer, which will contain entities with a higher depth than the layer. You can also pass in the result of a layer by prepending a dollar sign. Since layers are drawn in order, if using a layer with lower depth as an input, the previous frame's value is used. Example:
-  > `1:bg, 2:$maskTemplates` will put the background in texture slot 0 and the result of the maskTemplates layer in slot 2. 
+  > ```1:bg, 2:$maskTemplates``` will put the background in texture slot 0 and the result of the maskTemplates layer in slot 2. 
 - **params**: uniform parameters to pass to the shader as a list of k/v pairs. Can pass bools, colors, ints, floats and floatarrays as well as dynamic channel values. An example parameter set may appear as "color:#fff, strength:@strchannel*0.3, offset: 0.15, position:[1,1]"
   - Colors declared as hex values are passed as float4
   - float/int type is determined by the existence of a decimal point in the provided thing
   - Channels must be prepended with an @ and can be amended by a multiplicative factor to use (since channels take integer values and we pass uniform floats to the shader). To pass one tenth the value of a channel *numjumps* you would use *@numjumps/10* as your parameter value.
   - Lists specified as *[n1, n2, n3]* are passed as contiguous floats to the shader. If filling a float3 value, there should be 3, for instance, and if filling a float2[5] or float[10] there should be 10. Just use what makes sense.
 Monogame hates me so sometimes these can be weird. Example:
-  > `sigma:@blurStrength, alpha:0.3`
+  > ```sigma:@blurStrength, alpha:0.3```
 - **Depth**: at what depth to render this effect
 - **Fade in/out**: How to fade in/out the effect when moving from a room without it to a room with or vice versa.
   - *Always*: Keep this effect at full strength for the entire transition
