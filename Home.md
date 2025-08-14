@@ -1,3 +1,1 @@
-auspicioushelper wiki. this is not a straightforward mod to use (sorry). feel welcome ping me with questions, i enjoy them.
-
-Many entities in this mod take complex user inputs. For ease of mapping, we provide a live 'debugging console' that will display many the issues auspicioushelper might encounter from improper use/limitations. This can be enabled in modoptions! (only on windows. If you are not on windows, opening the debug console is a crash. I am not good enough at computer to figure out how to fix this without access to a everest install on linux and yea.)
+auspicioushelper wiki. This mod can be complicated at first but once you acclimate you can do almost anything with it. There's lots of hidden features and stacked interactions, so it's recommended to read through the wiki and chat with people about what they've managed to do!
