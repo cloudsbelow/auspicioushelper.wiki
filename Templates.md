@@ -5,6 +5,7 @@ These templates follow paths, either curved or straight. Paths have segments, wi
  - simpleLinear: This makes all nodes into knots. This is the most analogous to existing entities.
  - compoundLinear: Connects nodes within a segment with straight lines. Makes jagged paths.
  - centripetal/uniform Normalized/Denormalized: Varieties of curved splines. Each segment will smoothly run through the nodes and will sharply turn at knots. 'centripetal' and 'uniform' change how the spline is shaped (centripetal is generally more stable). Normalized splines move at a constant speed and denormalized splines move 'faster' where the distance between nodes is larger. It's reccomended to try playing around with these to find the mode you like.
+
 Spline using entities have a 'Last Node is Knot' checkbox, ticked by default. When making loops, however, it may be desirable to uncheck this to smoothly define the lasat segment of the loop (or provide one continuous smooth shape in the case of the curved splines). Further details are specific to each entitiy:   
 
 ### Template Zipmover
