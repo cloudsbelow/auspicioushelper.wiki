@@ -4,7 +4,7 @@ Auspicious heavily recommends using ModInterop and not assembly references for i
 Auspicioushelper offers an easy way to fix your entities entities when they're put in templates. The main way to do this is the interop function
 `void customClarify(string, Func<Level, LevelData, Vector2, EntityData, Component>);`
 This should be almost identical to a conventional Level.EntityLoader that returns a component on the entity rather than the entity itself. The component used for this should match the signature expected by Auspicious for getting callbacks. A base class extending Component is provided in the template ModImport. It is recommended to extend this component for any usage with this function to ensure all expected fields are present. Auspicious will handle parsing this class and adding all callbacks. The full signature for this provided component is 
-`
+```csharp
 
 public class TemplateChildComponent:Component {
     public TemplateChildComponent(Entity ent)
@@ -27,7 +27,7 @@ public class TemplateChildComponent:Component {
     public Vector2 getParentLiftspeed()=>getTemplateLiftspeed(parent);
   }
 
-` 
+``` 
 The component you return should have non-null fields wherever the default behavior from auspicious does not suffice. Let's cover each set of functions.
 Firstly, RepositionCB and SetOffsetCB. You'll want to use these whenever your entity moves with absolute rather than relative positioning to make sure your entity works in moving templates. SetOffsetCB is called shortly after the component is added to the template with the template's virtual location (at which the origin of its filler is placed; you should not directly use parent.Position because the origin and Position of many template entities does not match). You should use this to store the offset of your entity in the template with this call and correspondingly adjust any absolute anchors on the Reposition callbacks. When you move your own solids in templates, you should make sure that you are adding the liftspeed of the parents to the liftspeed of your object (and vice versa). getParentLiftspeed can be used for this.
 
