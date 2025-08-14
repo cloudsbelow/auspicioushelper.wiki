@@ -19,6 +19,7 @@ When the zipmover is triggered from rest, it travels to the next knot of the spl
    - dash: activate by dashing into a solid part of the template
    - ride/dash automatic: require the player to activate at the first node but move through all remaining nodes automatically (a la starlight station)
    - manual: the zipmover will only be triggered by triggering events. See the template trigger modifier for more details!
+
 You may want to make grouped zipmovers. This can be done by specifying a channel - zipmovers on the same channel will move together.
 
 ### Template Belt
@@ -42,13 +43,15 @@ Colliding templates move through the level and are stopped when a solid they con
  - Hit Jumpthrus: Whether jumpthrus will stop the template's motion. (Only stops templates going in the opposite direction of the jumpthru. A left-facing jumpthru from maddie's helping hand will only stop left-moving colliding templates - the same behavior as it exists for players)
  - throughDashblocks: Whether the entity will go through dashblocks and tempalte blocks
  - leniency: The amount of cornercorrection these entities will use when blocked by a small amount
- All entities here are highly configurable with physics options, custom speeds and swappable sound effects
+ 
+All entities here are highly configurable with physics options, custom speeds and swappable sound effects
 
 ### Template Pushblock
 Like the entity from sj's frosted fragments, dashing into this entity will push it in the direction of the dash. 
  - no physics time: the grace time in which gravity does not apply after being hit. Specifying more values (comma sepperated) will apply them to various physics moments. In order: Dash, block beneath removed, template hitting a spring, hitting a spring on the template
  - Horizontal Drag: the drag applied horizontally. By default, the drag on floors is twice as high as midair. Specifying two values (comma seperated) will use the second value as the floor drag.
  - alwaysDrag: apply horizontal drag even in no physics time
+
 There are many other customizable physics settings but they are all intuitive.
 
 ### Template Falling Block
@@ -75,7 +78,8 @@ Turn template into cassette
 Attach a template to a moving solid
  - Liftspeed smear: Due to the way blocks move in celeste, the amount blocks move in any given frame is inconsistent when not moving at a multiple of 60 speed. This specifies how long liftspeed should be 'smeared' over to provide more consistency.
  - Smear average: The default behavior is to take the maximum liftspeed over the smeared frames - this will use average instead.
- - Channel: The cassette layer to use as visuals when the staticmover is disabled (from block disappearing). See more information in cassette section. If this is left blank, the template will be destroyed/reconstructed whenever the staticmover is disabled or enabled. Put any value into this field to disable this behavior.
+ - Channel: The cassette layer to use as visuals when the staticmover is disabled (from block disappearing). See more information in cassette section. If
+this is left blank, the template will be destroyed/reconstructed whenever the staticmover is disabled or enabled. Put any value into this field to disable this behavior.
 
 ### Template Fake Wall
 Fake wall; disappears when you enter it. (It's supposed to be persistent but like I accidentally deleted that line right before last release)
