@@ -22,6 +22,11 @@ Monogame hates me so sometimes these can be weird. Example:
 - **Draw in scene**: Whether this effect should be drawn to scene. If left unchecked, can be used as an input to other material layers.
 - **Reload**: Whether to reload the effect when the entity is constructed. Can be useful if you are coding an effect and want to test changes without relaunching the game. The default behavior is to cache effects.
 
+# Material Effect
+Just like the material controller but applied as a styleground layer instead. These are rendered during the gameplay rendering phase, but not actually drawn onto the level until the time the styleground layer should be drawn. The 'render order' works like 'depth' for changing the order in which this styleground is drawn but has no effect on its actual position in the scene - it will be where is expected based on its place in the sg list.
+
+ > To reiterate, render order has no effect on depth or what this is drawn over and only affects when during the rendering phase its computations are done.
+
 # For shader writers
 
 A few uniform values will be filled in by default.
