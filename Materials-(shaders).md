@@ -17,7 +17,7 @@ Use the contents of texture #1 as a mask for the input
 invert the alpha of the input. Useful with maskBy to invert the masked area.
 
 **ausp/tint**<br>
-Tint the input by the provided parameters
+Tint the input by the provided parameters<br>
  - **low** The darkest color (what black becomes)
  - **high** The brightest color (what white becomes)
  - **sat** How much of the original hues to keep
