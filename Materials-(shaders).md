@@ -4,50 +4,52 @@ Auspicioushelper's materials let you take a group of entities, styleground layer
 ## Specifying passes
 For your passes, you should give a list of shaders (rooted in the Effects/ folder) such as  `null, ausp/maskBy, ausp/invertColor` - these passes will be applied in sequence, each using the output of the previous as its input. Auspicioushelper ships with some helper shaders that can be composed in various ways to provide some basic utility. 
 
-**null**
+**null**<br>
 Do nothing! This is useful to gather entities into a layer without changing them. The first pass is special, so most materials that use entities should use null as their first pass (unless a texture 00 is specified with quad first - we'll explain this later).
 
-**ausp/maskBy**
+**ausp/maskBy**<br>
 Use the input's alpha as a mask for texture #1
 
-**ausp/maskedFrom**
+**ausp/maskedFrom**<br>
 Use the contents of texture #1 as a mask for the input
 
-**ausp/invertAlpha**
+**ausp/invertAlpha**<br>
 invert the alpha of the input. Useful with maskBy to invert the masked area.
 
-**ausp/tint**
+**ausp/tint**<br>
 Tint the input by the provided parameters
  - **low** The darkest color (what black becomes)
  - **high** The brightest color (what white becomes)
  - **sat** How much of the original hues to keep
 For example, setting low to black, high to white, and saturation to 0 will make a black and white image. Changing high to red will make the image 'black and red' instead.
 
-**ausp/static**
+**ausp/static**<br>
 Turn the input into static
  -**low/high** the darkest and brightest colors of the static respectively
-### ausp/innerBorder, ausp/outerBorder
+
+**ausp/innerBorder, ausp/outerBorder**<br>
 Give a border to the inputs. The 'inner' variety replaces the outermost pixels and the 'outer' variety expands from the input when making the border.
  - **color** The color of the border
 You can apply multiple outerBorders to make thicker borders
-### ausp/blurH, ausp/blurV
+
+**ausp/blurH, ausp/blurV**<br>
 blur the input (H)orizontally or (V)ertically
  - **sigma** the strength of the blur (CANNOT BE 0)
 A sigma of 1 spreads things out by around 1 pixel - can be fractional. blurH and blurV can be combined to make a normal circular blur - just apply the passes one after another
 
-**ausp/opacity**
+**ausp/opacity**<br>
 Change the opacity of the input multiplicativity by the **opacity** parameter
 
 ## Specifying Textures
 Textures in shaders are assigned to 'slots'. You specify which textures you want on which slots in a list with the format `slotnumber:texture`. For example, `1:%sgs, 2:/some/other/texture`. Slot 0 is special - it holds the current input and assigning something to it won't do anything most of the time. The other slots, 1-15, are all available to be used. Each shader will use certain fixed slots. For example, the masking shaders expect the other texture to be in slot 1.
 
-**Styleground groups**
+**Styleground groups**<br>
 (No relation to groups in the styleground tab) You can add a styleground to a group by adding `%groupname` to the 'rooms' option. This makes a virtual room with the selected stylegrounds. You can then use `%groupname` as a texture in any slot. The styleground gathering doesn't distinguish by foreground/background - they will all be stacked together if you put fg/bg shaders in the same group.
 
-**Other materials**
+**Other materials**<br>
 You can use the final output of any other material as a shader via the identifier. Add a dollar sign in front - i.e. `$materialidentifier`
 
-**Images**
+**Images**<br>
 You can use any image in Graphics/ as a texture by using a `/` as the first character. For example, to pass a colorgrade image, use `/colorGrading/path/cg` to get the .png at that location (don't include the file extension)
 
 **Defaults**
@@ -58,13 +60,13 @@ You can use any image in Graphics/ as a texture by using a `/` as the first char
 ## Specifying parameters
 Some textures (such as those from the example) take in parameters. Parameters, like textures, are specified as a list of key/value pairs. You can put numbers, values like 'true' and 'false', or colors depending on the type of parameter (these vary by shader)
 
-**Numbers**
+**Numbers**<br>
 Either put the raw number or use a channel by prepending the channel name with a `@`. For example, `opacity:@op` uses the value of the channel `op` as the opacity parameter. This also works with all usual channel modifiers, letting you use inputs like `sigma:@$flag[*3,+1]` with the blur shaders to increase blur when a flag is set.
 
-**Colors**
+**Colors**<br>
 Either use a `#` to specify a color directly or use an array of 4 values (rgba). For example, `high:#fff, low:[1,@yellow,0,1]` will set 'high' to white and 'low' to red if the channel 'yellow' isn't set and yellow if it is set (most shaders assume colors range in decimal values from 0-1 rather than from 0-255).
 
-**Other numerical lists**
+**Other numerical lists**<br>
 Your lists can have an arbitrary length. If a shader you're using takes an array of 8 `float2`'s or a 4x4 matrix, you can pass a length-16 array. (this is a bit extreme; you won't need to do this for any but the most agregious shaders, likely)
 
 ## Shader identifiers
@@ -72,10 +74,12 @@ Material controllers and shaders both let you specify an identifier for the mate
 
 ## Other parameters
 **Depth**/**RenderOrder**: at what depth to render this effect. In stylegrounds, this only affects when the material is processed - it won't be drawn to the screen until the correct time during bg rendering.
+
 **Fade in/out**: For material controllers How to fade in/out the effect when moving from a room without it to a room with or vice versa. Full opacity will be kept for the whole transition if identical material controllers exist in both rooms.
   - *Always*: Keep this effect at full strength for the entire transition
   - *Never*: Do not show this effect for the entire transition
   - *Linear/Cosine/Sqrt*: different easing functions
+
 **Always**: Whether to draw this effect even if no material templates in the scene use it. For most uses, should always be on
 
 ## Chaining layers, quad first, and slot 0
