@@ -25,7 +25,7 @@ For example, setting low to black, high to white, and saturation to 0 will make 
 
 **ausp/static**<br>
 Turn the input into static
- -**low/high** the darkest and brightest colors of the static respectively
+ - **low/high** the darkest and brightest colors of the static respectively
 
 **ausp/innerBorder, ausp/outerBorder**<br>
 Give a border to the inputs. The 'inner' variety replaces the outermost pixels and the 'outer' variety expands from the input when making the border.
