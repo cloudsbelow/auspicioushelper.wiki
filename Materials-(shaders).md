@@ -69,6 +69,7 @@ You can use any image in Graphics/ as a texture by using a `/` as the first char
  - `last` uses the material's previous frame's result
  - `gp` use the gp buffer - only contains entities with depth greater than the material's depth
  - `bg` use all current background stylegrounds as a texture. Can be buggy if using auspicious material effects. In this case, virtual `%` rooms should be used
+ - `lv` can only be used in styleground version. Contains all backdrop layers/gameplay below this in the stylegreound stack
 
 ## Specifying parameters
 Some textures (such as those from the example) take in parameters. Parameters, like textures, are specified as a list of key/value pairs. You can put numbers, values like 'true' and 'false', or colors depending on the type of parameter (these vary by shader)
