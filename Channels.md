@@ -33,9 +33,9 @@ If you have a channel that you want to use as a flag, channel or slider, you can
 ### Legacy note
 Operations can also be performed on channels by appending modifiers in brackets. The following are equivalent:
 ``` 
-- (!$flag)           and $flag[!]
-- (floor((y+3)*5)+3) and y[+3, *5, floor, +3]
-- (x && y && (z||w)) and and(x,y,or(z,w))
+- (!$flag)            $flag[!]
+- (floor((y+3)*5)+3)  y[+3, *5, floor, +3]
+- (x && y && (z||w))  and(x,y,or(z,w))
 ```
 These operations will remain supported but are less flexible than the newer system.
 
