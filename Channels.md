@@ -40,7 +40,22 @@ Operations can also be performed on channels by appending modifiers in brackets.
 These operations will remain supported but are less flexible than the newer system.
 
 ## CHANNELABLE fields
-Most numerical fields in auspicious, such as falling block speed or holdable throw strength, are 'Channelable' meaning that, in addition to taking numbers, also accept channels. When these channels change, those values will change to match. This can be nice for making adjustable speed belts or similar and is reccomended over entity modifier template time manipulation for better liftspeed calculations.
+Most numerical fields in auspicious, such as falling block speed or holdable throw strength, are 'Channelable' meaning that, in addition to taking numbers, also accept channels. When these channels change, those values will change to match. This can be nice for making adjustable speed belts or similar and is recommended over entity modifier template time manipulation for better liftspeed calculations.
+
+## 'Advanced' setters
+Some entities, such as the channel player trigger and template trigger modifier, can set channels in an advanced way. Channels and their new values can be given in a list with optional keys after ':'. For example
+```
+// Set x and y to 1
+x,y
+
+// Set x to 10 and invert y
+x:10, y:y[!]
+
+// Set z to the sum of x and y
+// This increases x by y every time
+// the setter is triggered
+x:(x+y)
+```
 
 ## Entities and Triggers
 ### Channel Approach Controller
