@@ -12,13 +12,16 @@ If you have a channel that you want to use as a flag, channel or slider, you can
 // A channel that inverts the value of flag 'cat'
 (!$cat)
 
+// A channel that does some math on another
+(x*2 + 10)
+
 // A channel that is true if all conditions are met
 (numDashes<2 && $hasBerry && max(progress1,progress2)==3)
 
 // A flag based on channel values
 @(backtracking && (cam1 || cam2))
 
-// Checking some slider value
+// A channel checking some slider value
 (floor(?slider) == floor(segment))
 
 // A channel that is always false
@@ -27,8 +30,16 @@ If you have a channel that you want to use as a flag, channel or slider, you can
 // A channel that is always 10
 (10)
 ```
+### Legacy note
+Operations can also be performed on channels by appending modifiers in brackets. The following are equivalent:
+``` 
+- (!$flag)           and $flag[!]
+- (floor((y+3)*5)+3) and y[+3, *5, floor, +3]
+- (x && y && (z||w)) and and(x,y,or(z,w))
+```
+These operations will remain supported but are less flexible than the newer system.
 
-### CHANNELABLE fields
+## CHANNELABLE fields
 Most numerical fields in auspicious, such as falling block speed or holdable throw strength, are 'Channelable' meaning that, in addition to taking numbers, also accept channels. When these channels change, those values will change to match. This can be nice for making adjustable speed belts or similar and is reccomended over entity modifier template time manipulation for better liftspeed calculations.
 
 ## Entities and Triggers
